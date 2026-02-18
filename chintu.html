@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Redex cheats — Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root{
+      --bg:#071028; --card:#0e1b33; --text:#e6eef8; --muted:#9fb0d4; --accent:#6366f1;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:Inter,system-ui,Arial; background:linear-gradient(180deg,#041027 0%, #071028 100%); color:var(--text); padding:24px;}
+    .wrap{max-width:980px; margin:0 auto;}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;}
+    .brand{font-weight:900;background:linear-gradient(90deg,#8b8ef8,#f472b6);-webkit-background-clip:text;color:transparent;font-size:20px;}
+    .btn{background:linear-gradient(90deg,#06b6d4,#3b82f6); color:#fff; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700;}
+    .admin-box{background:var(--card); padding:18px; border-radius:12px; border:1px solid var(--glass);}
+    input, textarea, select{width:100%; padding:10px; margin:8px 0; border-radius:10px; border:1px solid var(--glass); background:transparent; color:var(--text);}
+    h3{margin:6px 0 12px}
+    .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+    .row{display:flex; gap:10px; align-items:center; margin-top:10px;}
+    .admin-list{margin-top:12px; display:flex; flex-direction:column; gap:8px;}
+    .item{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:10px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; border:1px solid var(--glass);}
+    .small{font-size:13px; color:var(--muted)}
+    .danger{background:rgba(255,59,48,0.9); color:white; border:none; padding:8px 10px; border-radius:8px; cursor:pointer;}
+    .muted-btn{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;cursor:pointer;}
+    .note{margin-top:12px; font-size:13px; color:var(--muted)}
+    a.link{color:var(--accent); text-decoration:underline}
+    .img-preview{width:80px;height:60px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.03);display:block}
+    /* admin news description links: blue and underlined */
+    .admin-news-desc a { color: var(--accent); text-decoration: underline; }
+    .url-input{display:none;}
+    .switch-row{display:flex;gap:8px;align-items:center;margin:6px 0 12px;}
+    .switch-row input[type="checkbox"]{transform:scale(1.2)}
+    @media(max-width:720px){ .grid-2{grid-template-columns:1fr} .top{flex-direction:column;align-items:flex-start} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">Redex cheat — Admin</div>
+      <div>
+        <a href="#" id="openPublic" class="btn" style="display:none;">Open Public Site</a>
+      </div>
+    </div>
+
+    <div class="admin-box">
+      <h3>Upload / Edit Project</h3>
+
+      <!-- Toggle: use Image URLs / Data URLs (fast) -->
+      <div class="switch-row">
+        <label style="font-size:14px;">
+          <input type="checkbox" id="useImageUrlSwitch" />
+        </label>
+        <div class="small" style="margin-left:8px;color:var(--muted)">
+          image ULR / Upload photo 
+        </div>
+      </div>
+
+      <!-- hidden field to store editing id -->
+      <input type="hidden" id="editingId" value="">
+
+      <input id="upName" placeholder="Project Name" />
+      <input id="upDev" placeholder="Developer" value="Sketchwar" />
+      <div class="grid-2">
+        <!-- Downloads field removed as requested -->
+        <input id="upRate" placeholder="Rating (e.g. 4.5)" value="4.5" />
+        <div></div>
+      </div>
+
+      <!-- IMAGE FILE INPUTS (icon, banner, screenshots) -->
+      <label style="font-size:13px;margin-top:6px;">Icon (required)</label>
+      <!-- file input (hidden when URL mode is ON) -->
+      <input id="upIconFile" type="file" accept="image/*" />
+      <!-- url input (shown when URL mode is ON) -->
+      <input id="upIconUrl" class="url-input" placeholder="Icon Image URL or leave empty to convert chosen file" />
+      <img id="upIconPreview" class="img-preview" style="display:none;margin-top:6px" alt="icon preview">
+
+      <label style="font-size:13px;margin-top:8px;">Banner (optional)</label>
+      <input id="upBannerFile" type="file" accept="image/*" />
+      <input id="upBannerUrl" class="url-input" placeholder="Banner Image URL or leave empty to convert chosen file" />
+      <img id="upBannerPreview" class="img-preview" style="display:none;margin-top:6px" alt="banner preview">
+
+      <select id="upCat">
+        <option>Top Project</option>
+        <option>Trending</option>
+        <option>New & Updated</option>
+        <option>Editor's choice</option>
+        <option>Sylhet</option>
+      </select>
+      <textarea id="upDesc" placeholder="Description"></textarea>
+      <input id="upLink" placeholder="Download Link or URL" />
+
+      <div style="margin-top:8px;" class="grid-2">
+        <div>
+          <label style="font-size:13px">Screenshot 1</label>
+          <input id="s1File" type="file" accept="image/*" />
+          <input id="s1Url" class="url-input" placeholder="Screenshot 1 URL or leave empty to convert chosen file" />
+          <img id="s1Preview" class="img-preview" style="display:none;margin-top:6px" alt="s1 preview">
+        </div>
+        <div>
+          <label style="font-size:13px">Screenshot 2</label>
+          <input id="s2File" type="file" accept="image/*" />
+          <input id="s2Url" class="url-input" placeholder="Screenshot 2 URL or leave empty to convert chosen file" />
+          <img id="s2Preview" class="img-preview" style="display:none;margin-top:6px" alt="s2 preview">
+        </div>
+      </div>
+      <div style="margin-top:6px;" class="grid-2">
+        <div>
+          <label style="font-size:13px">Screenshot 3</label>
+          <input id="s3File" type="file" accept="image/*" />
+          <input id="s3Url" class="url-input" placeholder="Screenshot 3 URL or leave empty to convert chosen file" />
+          <img id="s3Preview" class="img-preview" style="display:none;margin-top:6px" alt="s3 preview">
+        </div>
+        <div>
+          <label style="font-size:13px">Screenshot 4</label>
+          <input id="s4File" type="file" accept="image/*" />
+          <input id="s4Url" class="url-input" placeholder="Screenshot 4 URL or leave empty to convert chosen file" />
+          <img id="s4Preview" class="img-preview" style="display:none;margin-top:6px" alt="s4 preview">
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="publishProject">Publish Project</button>
+        <button class="btn" id="publishProjectLocal" style="background:linear-gradient(90deg,#7c3aed,#a78bfa)">Save Locally</button>
+
+        <!-- update / cancel buttons (hidden by default) -->
+        <button class="btn" id="updateProject" style="display:none;background:linear-gradient(90deg,#10b981,#34d399)">Update Project</button>
+        <button class="muted-btn" id="cancelEditProject" style="display:none;">Cancel Edit</button>
+      </div>
+
+      <!-- Upload time display -->
+      <div id="uploadTimeDisplay" class="small" style="margin-top:8px; color:var(--muted)"></div>
+      <!-- Progress display for admin uploads -->
+      <div id="uploadProgressAdmin" class="small" style="margin-top:6px; color:var(--muted)"></div>
+
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.04);margin:16px 0">
+
+      <h3>News Manager (Upload / Edit)</h3>
+
+      <input type="hidden" id="editingNewsId" value="">
+      <input id="newsTitle" placeholder="News Title" />
+      <input id="newsImg" placeholder="News Image URL (required)" />
+      <textarea id="newsDesc" placeholder="News Description"></textarea>
+      <div class="row">
+        <button class="btn" id="publishNews">Publish News</button>
+        <button class="btn" id="saveNewsLocal" style="background:linear-gradient(90deg,#7c3aed,#a78bfa)">Save Locally</button>
+
+        <button class="btn" id="updateNews" style="display:none;background:linear-gradient(90deg,#10b981,#34d399)">Update News</button>
+        <button class="muted-btn" id="cancelEditNews" style="display:none;">Cancel Edit</button>
+      </div>
+
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.04);margin:16px 0">
+
+      <h3>Manage Projects</h3>
+      <div id="admin-list" class="admin-list"></div>
+
+      <h3 style="margin-top:14px">Manage News</h3>
+      <div id="admin-news-list" class="admin-list"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue, remove } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-database.js";
+    import { getStorage, ref as storageRef, uploadBytes, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
+
+    // Firebase config (kept from original)
+    const firebaseConfig = {
+      apiKey: "AIzaSyDfh2YV8a55P9EaBaVwCSW3L9q11x_4sz4",
+      authDomain: "mega-boost-official-website.firebaseapp.com",
+      databaseURL: "https://prime-x-cheats-default-rtdb.firebaseio.com",
+      projectId: "prime-x-cheats",
+      storageBucket: "prime-x-cheats.firebasestorage.app",
+      messagingSenderId: "92474703885",
+      appId: "1:92474703885:android:3d30e7498d7edd01bbd544",
+      measurementId: "G-LN9QJ0Y938"
+    };
+
+    let fbAvailable = false;
+    let rdb = null;
+    let storage = null;
+    try {
+      const fbApp = initializeApp(firebaseConfig);
+      rdb = getDatabase(fbApp);
+      storage = getStorage(fbApp);
+      fbAvailable = true;
+      console.log("Firebase initialized (admin-only index).");
+    } catch (e) {
+      console.warn("Firebase init failed:", e);
+    }
+
+    const DB_KEY = "MEGA_STORE_FINAL_DB";
+    const NEWS_KEY = "MEGA_STORE_NEWS";
+
+    let db = JSON.parse(localStorage.getItem(DB_KEY)) || [];
+    let newsDB = JSON.parse(localStorage.getItem(NEWS_KEY)) || [];
+
+    // Listen to Firebase so admin view stays synced
+    if (fbAvailable && rdb) {
+      try {
+        onValue(ref(rdb, 'apps'), (snap) => {
+          const val = snap.val() || {};
+          db = Object.keys(val).map(k => val[k]);
+          db.sort((a,b) => (b.id||0) - (a.id||0));
+          localStorage.setItem(DB_KEY, JSON.stringify(db));
+          renderAdmin();
+        }, (err) => console.warn("apps listener err", err));
+      } catch(e){ console.warn(e) }
+      try {
+        onValue(ref(rdb, 'news'), (snap) => {
+          const val = snap.val() || {};
+          newsDB = Object.keys(val).map(k => val[k]);
+          newsDB.sort((a,b) => (b.id||0) - (a.id||0));
+          localStorage.setItem(NEWS_KEY, JSON.stringify(newsDB));
+          renderNewsAdmin();
+        }, (err) => console.warn("news listener err", err));
+      } catch(e){ console.warn(e) }
+    } else {
+      // render what we have locally
+      renderAdmin();
+      renderNewsAdmin();
+    }
+
+    // helpers
+    function esc(s){ if(typeof s !== 'string') return ''; return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+    // linkify for news description in admin (clickable blue links)
+    function linkify(text) {
+      if (!text) return '';
+      const escaped = esc(text);
+      const withBreaks = escaped.replace(/\r\n|\r|\n/g, '<br>');
+      const urlRegex = /(\b(https?:\/\/|www\.)[^\s<]+)/gi;
+      const linked = withBreaks.replace(urlRegex, function(m) {
+          let url = m;
+          if (!/^https?:\/\//i.test(url)) {
+              url = 'https://' + url;
+          }
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer">${m}</a>`;
+      });
+      return linked;
+    }
+
+    // ---------------- Admin: compress + upload with progress helpers ----------------
+
+    // Compress image file to a Blob (WebP preferred). Returns Blob.
+    function compressImage(file, maxWidth = 1024, quality = 0.75, mimeType = 'image/webp') {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) return reject(new Error('Not an image'));
+        const img = new Image();
+        const reader = new FileReader();
+        reader.onerror = (e) => reject(e);
+        reader.onload = () => {
+          img.onload = () => {
+            try {
+              const scale = Math.min(1, maxWidth / img.width);
+              const w = Math.round(img.width * scale);
+              const h = Math.round(img.height * scale);
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              // try WebP first (better compression). Some browsers fallback automatically.
+              canvas.toBlob((blob) => {
+                if (!blob) return reject(new Error('Compression failed'));
+                resolve(blob);
+              }, mimeType, quality);
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.onerror = (e) => reject(e);
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Convert file to dataURL with progress reporting via onProgress(percent)
+    function fileToDataURLWithProgress(file, onProgress) {
+      return new Promise((res, rej) => {
+        const reader = new FileReader();
+        reader.onprogress = (ev) => {
+          if (ev.lengthComputable && typeof onProgress === 'function') {
+            const p = Math.round((ev.loaded / ev.total) * 100);
+            try { onProgress(p); } catch (e) {}
+          }
+        };
+        reader.onload = () => res(reader.result);
+        reader.onerror = rej;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Upload (or convert) file with progress callback. Returns URL (downloadURL or dataURL).
+    async function uploadFileToStorage_Admin(file, path, onProgress) {
+      if (!file) return '';
+      // compress first (best-effort)
+      let blob;
+      try {
+        blob = await compressImage(file, 1024, 0.75, 'image/webp');
+      } catch (e) {
+        blob = file;
+      }
+
+      if (fbAvailable && storage) {
+        try {
+          const sRef = storageRef(storage, path);
+          const metadata = { contentType: blob.type || file.type || 'image/*' };
+          const uploadTask = uploadBytesResumable(sRef, blob, metadata);
+          return await new Promise((resolve, reject) => {
+            uploadTask.on('state_changed',
+              (snapshot) => {
+                const percent = snapshot.totalBytes ? Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100) : 0;
+                if (typeof onProgress === 'function') onProgress(percent);
+              },
+              (error) => {
+                console.warn('Firebase upload failed, falling back to dataURL', error);
+                // fallback to dataURL of original file
+                fileToDataURLWithProgress(file, onProgress).then(url => resolve(url)).catch(err => reject(err));
+              },
+              async () => {
+                try {
+                  const url = await getDownloadURL(uploadTask.snapshot.ref);
+                  if (typeof onProgress === 'function') onProgress(100);
+                  resolve(url);
+                } catch (e) { reject(e); }
+              }
+            );
+          });
+        } catch (e) {
+          console.warn('uploadFileToStorage_Admin firebase path error', e);
+          return await fileToDataURLWithProgress(file, onProgress);
+        }
+      } else {
+        // no firebase -> store as data URL locally (with progress)
+        return await fileToDataURLWithProgress(file, onProgress);
+      }
+    }
+
+    // Sequentially upload multiple files and report overall progress.
+    // uploadList: [{file, path}]
+    async function uploadFilesSequential_Admin(uploadList, overallProgressCb) {
+      const total = uploadList.length || 0;
+      let done = 0;
+      const results = [];
+      for (let i = 0; i < uploadList.length; i++) {
+        const item = uploadList[i];
+        try {
+          const url = await uploadFileToStorage_Admin(item.file, item.path, (filePercent) => {
+            // compute overall percent: (done + filePercent/100) / total
+            const overall = total ? Math.round(((done + (filePercent / 100)) / total) * 100) : 100;
+            if (typeof overallProgressCb === 'function') overallProgressCb(overall, done, filePercent, i);
+          });
+          results.push(url);
+          done++;
+          if (typeof overallProgressCb === 'function') overallProgressCb(Math.round((done / total) * 100), done, 100, i);
+        } catch (e) {
+          console.warn('uploadFilesSequential_Admin error for item', item, e);
+          results.push('');
+        }
+      }
+      return results;
+    }
+
+    function setAdminProgress(text) {
+      const el = document.getElementById('uploadProgressAdmin');
+      if (el) el.innerText = text;
+    }
+
+    // ---------------- End admin upload helpers ----------------
+
+    // Publish project to Firebase (and local)
+    async function publishProjectToFirebase(p) {
+      if (!fbAvailable || !rdb) return Promise.reject("Firebase not available");
+      try {
+        await set(ref(rdb, `apps/${p.id}`), p);
+        return true;
+      } catch (e) { throw e; }
+    }
+
+    // Publish news to Firebase
+    async function publishNewsToFirebase(n) {
+      if (!fbAvailable || !rdb) return Promise.reject("Firebase not available");
+      try {
+        await set(ref(rdb, `news/${n.id}`), n);
+        return true;
+      } catch (e) { throw e; }
+    }
+
+    // Helper: fill form from project object
+    function fillProjectForm(p){
+      document.getElementById('editingId').value = p.id || '';
+      document.getElementById('upName').value = p.name || '';
+      document.getElementById('upDev').value = p.dev || '';
+      document.getElementById('upRate').value = p.rating || '';
+      // if p.icon is present, fill URL inputs and preview
+      if(p.icon){
+        document.getElementById('upIconPreview').src = p.icon; document.getElementById('upIconPreview').style.display='block';
+        document.getElementById('upIconUrl').value = p.icon || '';
+      } else { document.getElementById('upIconPreview').style.display='none'; document.getElementById('upIconUrl').value=''; }
+      if(p.banner){
+        document.getElementById('upBannerPreview').src = p.banner; document.getElementById('upBannerPreview').style.display='block';
+        document.getElementById('upBannerUrl').value = p.banner || '';
+      } else { document.getElementById('upBannerPreview').style.display='none'; document.getElementById('upBannerUrl').value=''; }
+      const ss = p.ss || [];
+      ['s1Preview','s2Preview','s3Preview','s4Preview'].forEach((id, idx)=>{
+        const el = document.getElementById(id);
+        const urlInput = document.getElementById('s'+(idx+1)+'Url');
+        if(ss[idx]){ el.src = ss[idx]; el.style.display='block'; if(urlInput) urlInput.value = ss[idx]; } else { if(el) el.style.display='none'; if(el) el.src=''; if(urlInput) urlInput.value=''; }
+      });
+      document.getElementById('upCat').value = p.cat || 'Trending';
+      document.getElementById('upDesc').value = p.desc || '';
+      document.getElementById('upLink').value = p.dLink || '';
+      // show update controls
+      toggleProjectEditMode(true);
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function clearProjectForm(){
+      document.getElementById('editingId').value = '';
+      document.getElementById('upName').value = '';
+      document.getElementById('upDev').value = 'Sketchwar';
+      document.getElementById('upRate').value = '4.5';
+      // clear file inputs
+      ['upIconFile','upBannerFile','s1File','s2File','s3File','s4File'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.value = '';
+      });
+      // clear url inputs
+      ['upIconUrl','upBannerUrl','s1Url','s2Url','s3Url','s4Url'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.value = '';
+      });
+      // hide previews
+      ['upIconPreview','upBannerPreview','s1Preview','s2Preview','s3Preview','s4Preview'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) { el.style.display='none'; el.src=''; }
+      });
+      document.getElementById('upCat').value = 'Trending';
+      document.getElementById('upDesc').value = '';
+      document.getElementById('upLink').value = '';
+      toggleProjectEditMode(false);
+      const disp = document.getElementById('uploadTimeDisplay'); if(disp) disp.innerText = '';
+      setAdminProgress(''); // clear progress
+    }
+
+    function toggleProjectEditMode(editing){
+      document.getElementById('publishProject').style.display = editing ? 'none' : 'inline-block';
+      document.getElementById('publishProjectLocal').style.display = editing ? 'none' : 'inline-block';
+      document.getElementById('updateProject').style.display = editing ? 'inline-block' : 'none';
+      document.getElementById('cancelEditProject').style.display = editing ? 'inline-block' : 'none';
+    }
+
+    // show preview when files chosen
+    ['upIconFile','upBannerFile','s1File','s2File','s3File','s4File'].forEach(id=>{
+      const inp = document.getElementById(id);
+      if(inp){
+        inp.addEventListener('change', (ev)=>{
+          const f = inp.files && inp.files[0];
+          const pid = id.replace('File','Preview');
+          const pimg = document.getElementById(pid);
+          if(f && pimg){
+            pimg.src = URL.createObjectURL(f);
+            pimg.style.display = 'block';
+          } else if(pimg){
+            pimg.style.display = 'none';
+            pimg.src = '';
+          }
+        });
+      }
+    });
+
+    // show preview when URL inputs changed
+    ['upIconUrl','upBannerUrl','s1Url','s2Url','s3Url','s4Url'].forEach(id=>{
+      const inp = document.getElementById(id);
+      if(inp){
+        inp.addEventListener('input', ()=>{
+          const val = inp.value && inp.value.trim();
+          const pid = id.replace('Url','Preview');
+          const pimg = document.getElementById(pid);
+          if(val && pimg){
+            pimg.src = val;
+            pimg.style.display = 'block';
+          } else if(pimg){
+            // if file exists still prefer file preview (do nothing). If no file, hide.
+            const fileId = id.replace('Url','File');
+            const fileEl = document.getElementById(fileId);
+            if(!fileEl || !fileEl.files || !fileEl.files[0]){
+              pimg.style.display = 'none';
+              pimg.src = '';
+            }
+          }
+        });
+      }
+    });
+
+    // Toggle UI when useImageUrlSwitch changed
+    const useImageUrlSwitch = document.getElementById('useImageUrlSwitch');
+    function updateImageModeUI(){
+      const useUrl = useImageUrlSwitch.checked;
+      // toggle url-inputs vs file inputs
+      ['upIconFile','upBannerFile','s1File','s2File','s3File','s4File'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.style.display = useUrl ? 'none' : 'block';
+      });
+      ['upIconUrl','upBannerUrl','s1Url','s2Url','s3Url','s4Url'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.style.display = useUrl ? 'block' : 'none';
+      });
+      // previews: if switching to URL mode and url exists, show it. If switching to file mode, keep file preview.
+      ['upIcon','upBanner'].forEach(prefix=>{
+        const urlEl = document.getElementById(prefix + 'Url');
+        const fileEl = document.getElementById(prefix + 'File');
+        const preview = document.getElementById(prefix + 'Preview');
+        if(useUrl){
+          if(urlEl && urlEl.value.trim()){ preview.src = urlEl.value.trim(); preview.style.display='block'; }
+          else if(fileEl && fileEl.files && fileEl.files[0]){ preview.src = URL.createObjectURL(fileEl.files[0]); preview.style.display='block'; }
+        } else {
+          if(fileEl && fileEl.files && fileEl.files[0]){ preview.src = URL.createObjectURL(fileEl.files[0]); preview.style.display='block'; }
+          else if(urlEl && urlEl.value.trim()){ preview.src = urlEl.value.trim(); preview.style.display='block'; }
+        }
+      });
+    }
+    useImageUrlSwitch.addEventListener('change', updateImageModeUI);
+    // initial UI
+    updateImageModeUI();
+
+    // helper to display upload time
+    function displayUploadTime(source, ms){
+      const el = document.getElementById('uploadTimeDisplay');
+      if(el){
+        el.innerText = `${source} ka total upload time: ${ (ms/1000).toFixed(2) }s`;
+      } else {
+        alert(`${source} ka total upload time: ${ (ms/1000).toFixed(2) }s`);
+      }
+    }
+
+    // Save handlers - Create new (modified: supports URL/dataURL fast mode)
+    document.getElementById('publishProject').addEventListener('click', async ()=>{
+      const startTime = performance.now();
+      const name = document.getElementById('upName').value.trim();
+      const iconFile = document.getElementById('upIconFile').files[0];
+      const iconUrlInput = document.getElementById('upIconUrl').value.trim();
+      const useUrlMode = document.getElementById('useImageUrlSwitch').checked;
+      if(!name) return alert("Name is required.");
+      // require icon either via URL or file
+      if(!useUrlMode && !iconFile) return alert("Icon image (file) is required.");
+      if(useUrlMode && !iconFile && !iconUrlInput) return alert("Icon image required (provide URL or choose a file).");
+
+      const id = Date.now();
+      const base = {
+        id,
+        name,
+        dev: document.getElementById('upDev').value.trim(),
+        rating: document.getElementById('upRate').value.trim() || "4.5",
+        banner: '', // will set after processing
+        cat: document.getElementById('upCat').value,
+        desc: document.getElementById('upDesc').value.trim(),
+        dLink: document.getElementById('upLink').value.trim() || "#",
+        ss: []
+      };
+
+      // If URL/DataURL mode -> avoid storage uploads: use URLs if provided, otherwise convert files to dataURLs
+      if(useUrlMode){
+        setAdminProgress('Processing images as URLs/data-URLs (fast)...');
+        // Icon
+        if(document.getElementById('upIconUrl').value.trim()){
+          base.icon = document.getElementById('upIconUrl').value.trim();
+        } else if(iconFile){
+          try {
+            base.icon = await fileToDataURLWithProgress(iconFile, (p)=> setAdminProgress(`Icon conversion: ${p}%`));
+          } catch(e){ console.warn('icon conversion failed', e); base.icon = ''; }
+        }
+        // Banner
+        const bannerFile = document.getElementById('upBannerFile').files[0];
+        const bannerUrl = document.getElementById('upBannerUrl').value.trim();
+        if(bannerUrl) base.banner = bannerUrl;
+        else if(bannerFile){
+          try {
+            base.banner = await fileToDataURLWithProgress(bannerFile, (p)=> setAdminProgress(`Banner conversion: ${p}%`));
+          } catch(e){ console.warn('banner conversion failed', e); base.banner = ''; }
+        }
+        // Screenshots
+        for(const sid of ['s1','s2','s3','s4']){
+          const urlVal = document.getElementById(sid + 'Url').value.trim();
+          const fileVal = document.getElementById(sid + 'File').files[0];
+          if(urlVal) base.ss.push(urlVal);
+          else if(fileVal){
+            try {
+              const d = await fileToDataURLWithProgress(fileVal, (p)=> setAdminProgress(`Screenshot ${sid} conversion: ${p}%`));
+              base.ss.push(d);
+            } catch(e){ console.warn('screenshot conversion failed', e); }
+          }
+        }
+        // final validations
+        if(!base.icon) return alert("Icon missing after processing.");
+        db.unshift(base);
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+        renderAdmin();
+        // attempt to write metadata to firebase (will include data-URLs or remote URLs)
+        if(fbAvailable && rdb){
+          try {
+            await publishProjectToFirebase(base);
+            const elapsed = performance.now() - startTime;
+            displayUploadTime('Admin publish (URL/DataURL mode)', elapsed);
+            setAdminProgress('Publish complete.');
+            alert("Project published to Firebase (images stored as URLs/data-URLs).");
+          } catch (e) {
+            console.warn("Firebase write failed", e);
+            const elapsed = performance.now() - startTime;
+            displayUploadTime('Admin publish (local fallback)', elapsed);
+            setAdminProgress('Publish complete (local fallback).');
+            alert("Saved locally, but Firebase write failed.");
+          }
+        } else {
+          const elapsed = performance.now() - startTime;
+          displayUploadTime('Admin publish (local)', elapsed);
+          setAdminProgress('Saved locally.');
+          alert("Saved locally. Firebase not available.");
+        }
+        clearProjectForm();
+        return;
+      }
+
+      // Otherwise normal (upload to storage sequentially)
+      // gather upload list (icon first)
+      const uploads = [];
+      uploads.push({ file: iconFile, path: `apps/${id}/icon_${Date.now()}_${iconFile.name}` });
+      const bannerFile = document.getElementById('upBannerFile').files[0];
+      if (bannerFile) uploads.push({ file: bannerFile, path: `apps/${id}/banner_${Date.now()}_${bannerFile.name}` });
+      for(const sid of ['s1File','s2File','s3File','s4File']){
+        const f = document.getElementById(sid).files[0];
+        if(f){
+          uploads.push({ file: f, path: `apps/${id}/ss_${Date.now()}_${f.name}` });
+        }
+      }
+
+      setAdminProgress('Starting upload...');
+      let uploadedUrls = [];
+      try {
+        uploadedUrls = await uploadFilesSequential_Admin(uploads, (overallPercent, doneCount, filePercent, idx) => {
+          setAdminProgress(`Uploading: ${overallPercent}% (${doneCount}/${uploads.length}) — file ${idx+1}: ${filePercent}%`);
+        });
+      } catch (e) {
+        console.warn("Sequential upload error", e);
+      }
+
+      // map uploadedUrls back to base fields (icon first)
+      let cur = 0;
+      if (uploads.length > 0) {
+        base.icon = uploadedUrls[cur++] || '';
+      }
+      if (bannerFile) {
+        base.banner = uploadedUrls[cur++] || '';
+      }
+      for (; cur < uploadedUrls.length; cur++) {
+        if (uploadedUrls[cur]) base.ss.push(uploadedUrls[cur]);
+      }
+
+      db.unshift(base);
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      renderAdmin();
+
+      if(fbAvailable && rdb){
+        try {
+          await publishProjectToFirebase(base);
+          const elapsed = performance.now() - startTime;
+          displayUploadTime('Admin publish', elapsed);
+          setAdminProgress('Upload complete.');
+          alert("Project published to Firebase.");
+        } catch (e) {
+          console.warn("Firebase write failed", e);
+          const elapsed = performance.now() - startTime;
+          displayUploadTime('Admin publish (local fallback)', elapsed);
+          setAdminProgress('Upload complete (local fallback).');
+          alert("Saved locally, but Firebase write failed.");
+        }
+      } else {
+        const elapsed = performance.now() - startTime;
+        displayUploadTime('Admin publish (local)', elapsed);
+        setAdminProgress('Upload complete (local).');
+        alert("Saved locally. Firebase not available.");
+      }
+
+      clearProjectForm();
+    });
+
+    // Save locally only (Create) - unchanged (already uses dataURLs)
+    document.getElementById('publishProjectLocal').addEventListener('click', async ()=>{
+      const startTime = performance.now();
+      const name = document.getElementById('upName').value.trim();
+      const iconFile = document.getElementById('upIconFile').files[0];
+      if(!name || !iconFile) return alert("Name and Icon image are required.");
+      const id = Date.now();
+      const p = {
+        id,
+        name,
+        dev: document.getElementById('upDev').value.trim(),
+        rating: document.getElementById('upRate').value.trim() || "4.5",
+        icon: '',
+        banner: '',
+        cat: document.getElementById('upCat').value,
+        desc: document.getElementById('upDesc').value.trim(),
+        dLink: document.getElementById('upLink').value.trim() || "#",
+        ss: []
+      };
+
+      // build list of files to convert (icon first)
+      const uploads = [];
+      uploads.push({ file: iconFile });
+      for(const sid of ['s1File','s2File','s3File','s4File']){
+        const f = document.getElementById(sid).files[0];
+        if(f){
+          uploads.push({ file: f });
+        }
+      }
+
+      setAdminProgress('Converting images locally...');
+      // convert sequentially to dataURL
+      const results = [];
+      let done = 0;
+      for (let i = 0; i < uploads.length; i++) {
+        const item = uploads[i];
+        try {
+          const url = await fileToDataURLWithProgress(item.file, (pcent) => {
+            const overall = uploads.length ? Math.round(((done + (pcent/100)) / uploads.length) * 100) : 100;
+            setAdminProgress(`Saving locally: ${overall}% (${done}/${uploads.length}) — file ${i+1}: ${pcent}%`);
+          });
+          results.push(url);
+          done++;
+          setAdminProgress(`Saving locally: ${Math.round((done / uploads.length) * 100)}% (${done}/${uploads.length})`);
+        } catch (e) {
+          console.warn("dataURL conversion failed", e);
+          results.push('');
+        }
+      }
+
+      // map results
+      let idx = 0;
+      p.icon = results[idx++] || '';
+      // all remaining are screenshots
+      for (; idx < results.length; idx++) {
+        if (results[idx]) p.ss.push(results[idx]);
+      }
+
+      db.unshift(p);
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      renderAdmin();
+      const elapsed = performance.now() - startTime;
+      displayUploadTime('Admin save locally', elapsed);
+      setAdminProgress('Saved locally.');
+      alert("Project saved locally.");
+      clearProjectForm();
+    });
+
+    // Update existing project (Firebase + local) - supports URL/dataURL fast mode and selective uploads
+    document.getElementById('updateProject').addEventListener('click', async ()=>{
+      const startTime = performance.now();
+      const editingId = document.getElementById('editingId').value;
+      if(!editingId) return alert("No project selected for editing.");
+      const name = document.getElementById('upName').value.trim();
+      if(!name) return alert("Name is required.");
+      const pId = Number(editingId);
+      // attempt to find existing item to reuse URLs if no new file provided
+      const existing = db.find(x => Number(x.id) === pId) || {};
+      const updated = {
+        id: pId,
+        name,
+        dev: document.getElementById('upDev').value.trim(),
+        rating: document.getElementById('upRate').value.trim() || "4.5",
+        icon: existing.icon || '',
+        banner: existing.banner || '',
+        cat: document.getElementById('upCat').value,
+        desc: document.getElementById('upDesc').value.trim(),
+        dLink: document.getElementById('upLink').value.trim() || "#",
+        ss: existing.ss ? existing.ss.slice() : []
+      };
+
+      const useUrlMode = document.getElementById('useImageUrlSwitch').checked;
+
+      // If URL mode: accept provided URL inputs (for new values) or convert chosen files to dataURLs.
+      if(useUrlMode){
+        setAdminProgress('Processing images as URLs/data-URLs (fast)...');
+        // ICON
+        const iconUrlVal = document.getElementById('upIconUrl').value.trim();
+        const iconFile = document.getElementById('upIconFile').files[0];
+        if(iconUrlVal) updated.icon = iconUrlVal;
+        else if(iconFile){
+          try {
+            updated.icon = await fileToDataURLWithProgress(iconFile, (p)=> setAdminProgress(`Icon conversion: ${p}%`));
+          } catch(e){ console.warn('icon conversion failed', e); }
+        } // else keep existing.icon
+
+        // BANNER
+        const bannerUrlVal = document.getElementById('upBannerUrl').value.trim();
+        const bannerFile = document.getElementById('upBannerFile').files[0];
+        if(bannerUrlVal) updated.banner = bannerUrlVal;
+        else if(bannerFile){
+          try {
+            updated.banner = await fileToDataURLWithProgress(bannerFile, (p)=> setAdminProgress(`Banner conversion: ${p}%`));
+          } catch(e){ console.warn('banner conversion failed', e); }
+        }
+
+        // Screenshots: replace individual indices if URL/file provided
+        const sFiles = ['s1','s2','s3','s4'];
+        for(let i=0;i<sFiles.length;i++){
+          const sKey = sFiles[i];
+          const urlVal = document.getElementById(sKey + 'Url').value.trim();
+          const fileVal = document.getElementById(sKey + 'File').files[0];
+          if(urlVal) { updated.ss[i] = urlVal; }
+          else if(fileVal){
+            try {
+              const d = await fileToDataURLWithProgress(fileVal, (p)=> setAdminProgress(`Screenshot ${i+1} conversion: ${p}%`));
+              updated.ss[i] = d;
+            } catch(e){ console.warn('screenshot conversion failed', e); }
+          }
+        }
+        // remove holes
+        updated.ss = (updated.ss || []).filter(Boolean);
+
+        // local update + firebase metadata update
+        const idx = db.findIndex(x => Number(x.id) === Number(updated.id));
+        if(idx >= 0) db[idx] = updated; else db.unshift(updated);
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+        renderAdmin();
+        if(fbAvailable && rdb){
+          try {
+            await publishProjectToFirebase(updated);
+            const elapsed = performance.now() - startTime;
+            displayUploadTime('Admin update (URL/DataURL mode)', elapsed);
+            setAdminProgress('Update complete.');
+            alert("Project updated in Firebase.");
+          } catch (e){
+            console.warn("Firebase update failed", e);
+            const elapsed = performance.now() - startTime;
+            displayUploadTime('Admin update (local)', elapsed);
+            setAdminProgress('Update complete (local).');
+            alert("Updated locally, but Firebase write failed.");
+          }
+        } else {
+          const elapsed = performance.now() - startTime;
+          displayUploadTime('Admin update (local)', elapsed);
+          setAdminProgress('Update complete (local).');
+          alert("Updated locally. Firebase not available.");
+        }
+        clearProjectForm();
+        return;
+      }
+
+      // Otherwise non-URL mode: only upload newly selected files to storage
+      const uploads = [];
+      const iconFileNew = document.getElementById('upIconFile').files[0];
+      if (iconFileNew) uploads.push({ key: 'icon', file: iconFileNew, path: `apps/${pId}/icon_${Date.now()}_${iconFileNew.name}` });
+      const bannerFileNew = document.getElementById('upBannerFile').files[0];
+      if (bannerFileNew) uploads.push({ key: 'banner', file: bannerFileNew, path: `apps/${pId}/banner_${Date.now()}_${bannerFileNew.name}` });
+      const sFiles = ['s1File','s2File','s3File','s4File'];
+      for(let i=0;i<sFiles.length;i++){
+        const f = document.getElementById(sFiles[i]).files[0];
+        if(f){
+          uploads.push({ key: `ss_${i}`, file: f, path: `apps/${pId}/ss_${i}_${Date.now()}_${f.name}`, ssIndex: i });
+        }
+      }
+
+      if (uploads.length > 0) {
+        setAdminProgress('Starting update upload...');
+        const simpleList = uploads.map(u => ({ file: u.file, path: u.path }));
+        let uploaded = [];
+        try {
+          uploaded = await uploadFilesSequential_Admin(simpleList, (overallPercent, doneCount, filePercent, idx) => {
+            setAdminProgress(`Updating: ${overallPercent}% (${doneCount}/${simpleList.length}) — file ${idx+1}: ${filePercent}%`);
+          });
+        } catch (e) {
+          console.warn("update uploads failed", e);
+        }
+        // map results back
+        let ptr = 0;
+        for (let j = 0; j < uploads.length; j++) {
+          const item = uploads[j];
+          const url = uploaded[ptr++] || '';
+          if (!url) continue;
+          if (item.key === 'icon') updated.icon = url;
+          else if (item.key === 'banner') updated.banner = url;
+          else if (item.key && item.key.startsWith('ss_')) {
+            const idxSS = item.ssIndex;
+            updated.ss[idxSS] = url;
+          }
+        }
+        updated.ss = (updated.ss || []).filter(Boolean);
+      } else {
+        setAdminProgress('No new files to upload.');
+      }
+
+      // update local
+      const idx = db.findIndex(x => Number(x.id) === Number(updated.id));
+      if(idx >= 0) {
+        db[idx] = updated;
+      } else {
+        db.unshift(updated);
+      }
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      renderAdmin();
+      // try firebase
+      if(fbAvailable && rdb){
+        try {
+          await publishProjectToFirebase(updated);
+          const elapsed = performance.now() - startTime;
+          displayUploadTime('Admin update', elapsed);
+          setAdminProgress('Update complete.');
+          alert("Project updated in Firebase.");
+        } catch (e) {
+          console.warn("Firebase update failed", e);
+          const elapsed = performance.now() - startTime;
+          displayUploadTime('Admin update (local)', elapsed);
+          setAdminProgress('Update complete (local).');
+          alert("Updated locally, but Firebase write failed.");
+        }
+      } else {
+        const elapsed = performance.now() - startTime;
+        displayUploadTime('Admin update (local)', elapsed);
+        setAdminProgress('Update complete (local).');
+        alert("Updated locally. Firebase not available.");
+      }
+      clearProjectForm();
+    });
+
+    document.getElementById('cancelEditProject').addEventListener('click', ()=>{
+      clearProjectForm();
+    });
+
+    // News handlers - Create (unchanged logic except removed link field)
+    document.getElementById('publishNews').addEventListener('click', async ()=>{
+      const title = document.getElementById('newsTitle').value.trim();
+      const img = document.getElementById('newsImg').value.trim();
+      if(!title || !img) return alert("News Title and Image URL are required.");
+      const n = {
+        id: Date.now(),
+        title,
+        img,
+        desc: document.getElementById('newsDesc').value.trim()
+      };
+      newsDB.unshift(n);
+      localStorage.setItem(NEWS_KEY, JSON.stringify(newsDB));
+      renderNewsAdmin();
+      if(fbAvailable && rdb){
+        try {
+          await publishNewsToFirebase(n);
+          alert("News published to Firebase.");
+        } catch(e){
+          console.warn("Firebase news write failed", e);
+          alert("Saved locally, but Firebase write failed.");
+        }
+      } else {
+        alert("Saved locally. Firebase not available.");
+      }
+      clearNewsForm();
+    });
+
+    document.getElementById('saveNewsLocal').addEventListener('click', ()=>{
+      const title = document.getElementById('newsTitle').value.trim();
+      const img = document.getElementById('newsImg').value.trim();
+      if(!title || !img) return alert("News Title and Image URL are required.");
+      const n = {
+        id: Date.now(),
+        title,
+        img,
+        desc: document.getElementById('newsDesc').value.trim()
+      };
+      newsDB.unshift(n);
+      localStorage.setItem(NEWS_KEY, JSON.stringify(newsDB));
+      renderNewsAdmin();
+      alert("News saved locally.");
+      clearNewsForm();
+    });
+
+    // Update existing news (removed link field)
+    document.getElementById('updateNews').addEventListener('click', async ()=>{
+      const editingId = document.getElementById('editingNewsId').value;
+      if(!editingId) return alert("No news selected for editing.");
+      const title = document.getElementById('newsTitle').value.trim();
+      const img = document.getElementById('newsImg').value.trim();
+      if(!title || !img) return alert("News Title and Image URL are required.");
+      const n = {
+        id: Number(editingId),
+        title,
+        img,
+        desc: document.getElementById('newsDesc').value.trim()
+      };
+      const idx = newsDB.findIndex(x => Number(x.id) === Number(n.id));
+      if(idx >= 0) {
+        newsDB[idx] = n;
+      } else {
+        newsDB.unshift(n);
+      }
+      localStorage.setItem(NEWS_KEY, JSON.stringify(newsDB));
+      renderNewsAdmin();
+      if(fbAvailable && rdb){
+        try {
+          await publishNewsToFirebase(n);
+          alert("News updated in Firebase.");
+        } catch(e){
+          console.warn("Firebase news update failed", e);
+          alert("Updated locally, but Firebase write failed.");
+        }
+      } else {
+        alert("Updated locally. Firebase not available.");
+      }
+      clearNewsForm();
+    });
+
+    document.getElementById('cancelEditNews').addEventListener('click', ()=>{
+      clearNewsForm();
+    });
+
+    function fillNewsForm(n){
+      document.getElementById('editingNewsId').value = n.id || '';
+      document.getElementById('newsTitle').value = n.title || '';
+      document.getElementById('newsImg').value = n.img || '';
+      document.getElementById('newsDesc').value = n.desc || '';
+      // show update controls
+      toggleNewsEditMode(true);
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function clearNewsForm(){
+      document.getElementById('editingNewsId').value = '';
+      document.getElementById('newsTitle').value = '';
+      document.getElementById('newsImg').value = '';
+      document.getElementById('newsDesc').value = '';
+      toggleNewsEditMode(false);
+    }
+
+    function toggleNewsEditMode(editing){
+      document.getElementById('publishNews').style.display = editing ? 'none' : 'inline-block';
+      document.getElementById('saveNewsLocal').style.display = editing ? 'none' : 'inline-block';
+      document.getElementById('updateNews').style.display = editing ? 'inline-block' : 'none';
+      document.getElementById('cancelEditNews').style.display = editing ? 'inline-block' : 'none';
+    }
+
+    // Delete functions (local + firebase)
+    async function deleteProject(id){
+      if(!confirm("Delete this project?")) return;
+      db = db.filter(x => x.id !== id);
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      renderAdmin();
+      if(fbAvailable && rdb){
+        try {
+          await remove(ref(rdb, `apps/${id}`));
+        } catch(e){ console.warn("Firebase delete failed", e); alert("Firebase delete failed."); }
+      }
+    }
+
+    async function deleteNews(id){
+      if(!confirm("Delete this news item?")) return;
+      newsDB = newsDB.filter(x => x.id !== id);
+      localStorage.setItem(NEWS_KEY, JSON.stringify(newsDB));
+      renderNewsAdmin();
+      if(fbAvailable && rdb){
+        try {
+          await remove(ref(rdb, `news/${id}`));
+        } catch(e){ console.warn("Firebase news delete failed", e); alert("Firebase delete failed."); }
+      }
+    }
+
+    // Render admin lists
+    function renderAdmin(){
+      const el = document.getElementById('admin-list');
+      if(!el) return;
+      if(!db || db.length === 0){ el.innerHTML = '<div class="small">No projects yet.</div>'; return; }
+      let h = '';
+      db.forEach(p=>{
+        h += `<div class="item">
+                <div>
+                  <div style="font-weight:800">${esc(p.name)}</div>
+                  <div class="small">${esc(p.dev || '')} • ${esc(p.cat || '')}</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <button class="muted-btn" onclick="window._admin_editProject(${p.id})">EDIT</button>
+                  <button class="danger" onclick="window._admin_deleteProject(${p.id})">DELETE</button>
+                </div>
+              </div>`;
+      });
+      el.innerHTML = h;
+    }
+
+    function renderNewsAdmin(){
+      const el = document.getElementById('admin-news-list');
+      if(!el) return;
+      if(!newsDB || newsDB.length === 0){ el.innerHTML = '<div class="small">No news yet.</div>'; return; }
+      let h = '';
+      newsDB.forEach(n=>{
+        // Use linkify on a truncated plain description so anchors are clickable and blue
+        const shortDesc = (n.desc || '').slice(0,120);
+        h += `<div class="item">
+                <div>
+                  <div style="font-weight:800">${esc(n.title)}</div>
+                  <div class="small admin-news-desc">${linkify(shortDesc)}</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <button class="muted-btn" onclick="window._admin_editNews(${n.id})">EDIT</button>
+                  <button class="danger" onclick="window._admin_deleteNews(${n.id})">DELETE</button>
+                </div>
+              </div>`;
+      });
+      el.innerHTML = h;
+    }
+
+    // expose delete/edit helpers globally so inline onclicks can call them
+    window._admin_deleteProject = deleteProject;
+    window._admin_deleteNews = deleteNews;
+
+    // expose edit handlers
+    window._admin_editProject = function(id){
+      const p = db.find(x => Number(x.id) === Number(id));
+      if(!p) return alert("Project not found in local cache.");
+      fillProjectForm(p);
+    };
+    window._admin_editNews = function(id){
+      const n = newsDB.find(x => Number(x.id) === Number(id));
+      if(!n) return alert("News not found in local cache.");
+      fillNewsForm(n);
+    };
+
+    // initial render (from local)
+    renderAdmin();
+    renderNewsAdmin();
+
+    // convenience: expose for console
+    window._MEGA_ADMIN = {
+      fbAvailable,
+      get db(){ return db },
+      get newsDB(){ return newsDB },
+      editProject: window._admin_editProject,
+      editNews: window._admin_editNews
+    };
+  </script>
+</body>
+</html>
